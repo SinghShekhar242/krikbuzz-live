@@ -1,0 +1,135 @@
+
+.team-squad-page {
+  min-height: 100vh;
+  padding: 55px 7%;
+  color: #fff;
+  background: #081a3b;
+}
+
+.team-back-link {
+  display: inline-block;
+  margin-bottom: 45px;
+  color: #b8c8e4;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.team-squad-header {
+  margin-bottom: 55px;
+  padding-bottom: 35px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.team-squad-kicker {
+  color: #e93646;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.team-squad-header h1 {
+  margin: 12px 0;
+  font-size: clamp(36px, 5vw, 58px);
+}
+
+.team-squad-header p {
+  color: #aabbd8;
+}
+
+.player-group {
+  margin-bottom: 45px;
+}
+
+.player-group-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.player-group-heading h2 {
+  font-size: 23px;
+}
+
+.player-group-heading span {
+  color: #aabbd8;
+  font-size: 13px;
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  color: #fff;
+  text-decoration: none;
+  background: #102b59;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.player-card:hover {
+  border-color: #e93646;
+  transform: translateY(-3px);
+}
+
+.player-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #1b3b70;
+  border-radius: 50%;
+  font-size: 27px;
+}
+
+.player-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player-card-info {
+  min-width: 0;
+}
+
+.player-card-info h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.player-card-info p,
+.player-card-info span {
+  display: block;
+  margin: 3px 0;
+  color: #aabbd8;
+  font-size: 12px;
+}
+
+.player-card-arrow {
+  margin-left: auto;
+  color: #e93646;
+}
+
+.team-empty {
+  padding: 30px;
+  color: #aabbd8;
+  background: #102b59;
+  border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+  .team-squad-page {
+    padding: 35px 5%;
+  }
+}

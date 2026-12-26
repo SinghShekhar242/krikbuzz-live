@@ -1,0 +1,264 @@
+.engagement-page {
+  max-width: 1100px;
+  margin: 65px auto 0;
+  color: #f5f7fc;
+}
+
+.engagement-heading {
+  margin-bottom: 25px;
+}
+
+.engagement-heading > span,
+.engagement-kicker {
+  color: #e93646;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.engagement-heading h2 {
+  margin: 8px 0;
+  font-size: 30px;
+}
+
+.engagement-heading p,
+.engagement-card > p {
+  color: #aebfdd;
+  font-size: 13px;
+}
+
+.engagement-notice {
+  margin-bottom: 18px;
+  padding: 13px 16px;
+  border-left: 3px solid #e93646;
+  background: #102b59;
+  color: #fff;
+  font-size: 13px;
+}
+
+.engagement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.engagement-card {
+  min-width: 0;
+  padding: 25px;
+  background: #102b59;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.engagement-card h3 {
+  margin: 9px 0;
+  color: #fff;
+  font-size: 22px;
+}
+
+.engagement-card h4 {
+  margin: 24px 0 12px;
+  font-size: 14px;
+}
+
+.engagement-muted {
+  color: #aebfdd;
+  font-size: 13px;
+}
+
+.prediction-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 22px 0 15px;
+}
+
+.prediction-options button {
+  padding: 13px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #081a3b;
+  color: #dce5f5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prediction-options button.selected {
+  border-color: #e93646;
+  background: rgba(233, 54, 70, 0.18);
+  color: #fff;
+}
+
+.engagement-primary,
+.fan-chat-form button {
+  padding: 12px 17px;
+  border: 0;
+  background: #e93646;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.engagement-primary:hover,
+.fan-chat-form button:hover {
+  background: #c92537;
+}
+
+.engagement-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.prediction-card > .engagement-primary {
+  width: 100%;
+}
+
+.prediction-card > small {
+  display: block;
+  margin-top: 10px;
+  color: #aebfdd;
+  text-align: center;
+}
+
+.prediction-row,
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+}
+
+.prediction-row span,
+.prediction-row strong {
+  color: #c3d2ed;
+}
+
+.prediction-row b,
+.leaderboard-row b {
+  color: #fff;
+  white-space: nowrap;
+}
+
+.ask-card form {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.ask-card input,
+.fan-chat-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  outline: none;
+  background: #081a3b;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.ask-card input:focus,
+.fan-chat-form input:focus {
+  border-color: #e93646;
+}
+
+.ask-answer {
+  margin-top: 18px;
+  padding: 15px;
+  background: #081a3b;
+  border-left: 3px solid #e93646;
+}
+
+.ask-answer strong {
+  color: #e93646;
+  font-size: 12px;
+}
+
+.ask-answer p {
+  margin-bottom: 0;
+  color: #e4eaf5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.fan-chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 260px;
+  margin: 18px 0;
+  overflow-y: auto;
+}
+
+.fan-chat-message {
+  position: relative;
+  padding: 12px;
+  background: #081a3b;
+}
+
+.fan-chat-message strong {
+  color: #e93646;
+  font-size: 12px;
+}
+
+.fan-chat-message p {
+  margin: 6px 0 15px;
+  color: #e4eaf5;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.fan-chat-message time {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  color: #8195b9;
+  font-size: 10px;
+}
+
+.fan-chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+.leaderboard-row {
+  grid-template-columns: 42px 1fr auto;
+  font-size: 13px;
+}
+
+.leaderboard-rank {
+  color: #e93646;
+  font-weight: 900;
+}
+
+.leaderboard-row strong {
+  color: #e4eaf5;
+}
+
+@media (max-width: 700px) {
+  .engagement-page {
+    margin-top: 45px;
+  }
+
+  .engagement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .engagement-card {
+    padding: 19px;
+  }
+
+  .ask-card form {
+    flex-direction: column;
+  }
+
+  .prediction-row {
+    grid-template-columns: 1fr 1fr auto;
+    font-size: 10px;
+  }
+}

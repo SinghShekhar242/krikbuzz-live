@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Match" ADD COLUMN     "nextSeq" INTEGER NOT NULL DEFAULT 0;

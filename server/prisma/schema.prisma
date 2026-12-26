@@ -1,0 +1,219 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  FAN
+  ADMIN
+}
+
+enum MatchStatus {
+  LIVE
+  COMPLETED
+  UPCOMING
+}
+
+enum PredictionBucket {
+  ZERO_TO_FIVE
+  SIX_TO_TEN
+  ELEVEN_PLUS
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         UserRole      @default(FAN)
+  predictions  Prediction[]
+  messages     ChatMessage[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Match {
+  id             String           @id
+  teamA          String
+  teamB          String
+  status         MatchStatus      @default(LIVE)
+  format         MatchFormat      @default(T20)
+  currentInnings Int              @default(1)
+  nextSeq        Int              @default(0)
+  winnerTeam     String?
+  resultType     MatchResultType?
+  resultSummary  String?
+  innings        Innings[]
+  balls          Ball[]
+  predictions    Prediction[]
+  messages       ChatMessage[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model Innings {
+  id            String        @id @default(uuid())
+  matchId       String
+  inningsNumber Int
+  totalRuns     Int           @default(0)
+  wickets       Int           @default(0)
+  legalBalls    Int           @default(0)
+  targetRuns    Int?
+  status        InningsStatus @default(IN_PROGRESS)
+  completedAt   DateTime?
+  match         Match         @relation(fields: [matchId], references: [id])
+  balls         Ball[]
+
+  @@unique([matchId, inningsNumber])
+}
+
+model Ball {
+  id        String @id @default(uuid())
+  matchId   String
+  inningsId String
+
+  // Unique sequence across the entire match
+  seq Int
+
+  // Over numbering starts at 0
+  overNumber Int
+  ballNumber Int
+
+  // Players involved
+  batsman    String?
+  nonStriker String?
+  bowler     String?
+
+  // Scoring
+  runs       Int        @default(0)
+  batterRuns Int        @default(0)
+  extras     Int        @default(0)
+  extraType  ExtraType?
+
+  // Wickets
+  wickets         Int         @default(0)
+  wicketType      WicketType?
+  dismissedPlayer String?
+
+  // Delivery status
+  isLegal Boolean @default(true)
+
+  // AI commentary
+  commentary String?
+
+  createdAt DateTime @default(now())
+
+  match   Match   @relation(fields: [matchId], references: [id])
+  innings Innings @relation(fields: [inningsId], references: [id])
+
+  @@unique([matchId, seq])
+  @@index([matchId, seq])
+  @@index([inningsId, overNumber])
+}
+
+model Prediction {
+  id        String           @id @default(uuid())
+  userId    String
+  matchId   String
+  innings   Int
+  over      Int
+  bucket    PredictionBucket
+  points    Int              @default(0)
+  createdAt DateTime         @default(now())
+
+  user  User  @relation(fields: [userId], references: [id])
+  match Match @relation(fields: [matchId], references: [id])
+
+  @@unique([userId, matchId, innings, over])
+  @@index([matchId, points])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  userId    String
+  matchId   String
+  text      String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id])
+  match Match @relation(fields: [matchId], references: [id])
+
+  @@index([matchId, createdAt])
+}
+
+enum ExtraType {
+  WIDE
+  NO_BALL
+  BYE
+  LEG_BYE
+  PENALTY
+}
+
+enum WicketType {
+  BOWLED
+  CAUGHT
+  LBW
+  RUN_OUT
+  STUMPED
+  HIT_WICKET
+  RETIRED_OUT
+  OTHER
+}
+
+enum MatchFormat {
+  T20
+  ODI
+  TEST
+}
+
+enum InningsStatus {
+  IN_PROGRESS
+  COMPLETED
+  DECLARED
+}
+
+enum MatchResultType {
+  WON
+  TIED
+  DRAWN
+  NO_RESULT
+}
+
+enum PlayerRole {
+  BATSMAN
+  BOWLER
+  ALL_ROUNDER
+  WICKET_KEEPER
+}
+
+model Team {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  shortName String   @unique
+  country   String?
+  logo      String?
+  players   Player[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Player {
+  id           String     @id @default(uuid())
+  name         String
+  role         PlayerRole
+  jerseyNumber Int?
+  nationality  String?
+  image        String?
+  battingStyle String?
+  bowlingStyle String?
+  teamId       String
+  team         Team       @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([teamId])
+}

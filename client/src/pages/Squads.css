@@ -1,0 +1,103 @@
+
+.squads-page {
+  min-height: 100vh;
+  padding: 55px 7%;
+  color: #fff;
+  background: #081a3b;
+}
+
+.squads-header {
+  margin-bottom: 45px;
+}
+
+.squads-back {
+  display: inline-block;
+  margin-bottom: 45px;
+  color: #b8c8e4;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.squads-kicker {
+  color: #e93646;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.squads-header h1 {
+  margin: 12px 0;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+}
+
+.squads-subtitle {
+  color: #aabbd8;
+  font-size: 15px;
+}
+
+.squads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.squad-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+  padding: 25px;
+  color: #fff;
+  text-decoration: none;
+  background: #102b59;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.squad-card:hover {
+  transform: translateY(-5px);
+  border-color: #e93646;
+}
+
+.squad-card-icon {
+  margin-bottom: 18px;
+  font-size: 32px;
+}
+
+.squad-card-info h2 {
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+
+.squad-card-info span,
+.squad-card-info p {
+  color: #aabbd8;
+  font-size: 13px;
+}
+
+.squad-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 20px;
+  color: #c6d4eb;
+  font-size: 13px;
+}
+
+.squad-arrow {
+  color: #e93646;
+  font-size: 20px;
+}
+
+.squads-message {
+  color: #b8c8e4;
+  padding: 25px 0;
+}
+
+@media (max-width: 600px) {
+  .squads-page {
+    padding: 35px 5%;
+  }
+}
