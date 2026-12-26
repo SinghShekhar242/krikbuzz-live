@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import "./MatchEngagement.css";
 import socket from "../socket";
 
-const API = "http://localhost:5000/api";
+const API =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const getToken = () =>
   localStorage.getItem("krikbuzz_token") ||
@@ -62,7 +63,7 @@ export default function MatchEngagement({ matchId, status }) {
   useEffect(() => {
     loadData();
   }, [loadData]);
-  
+
 useEffect(() => {
   const handleMessage = (newMessage) => {
     if (newMessage.matchId !== matchId) return;

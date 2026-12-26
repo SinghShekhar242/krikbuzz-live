@@ -16,7 +16,8 @@ import Login from './pages/Login'
 import Signup from './pages/Signup'
 import { useAuth } from './context/AuthContext'
 
-const API = 'http://localhost:5000/api'
+const API =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const navigation = [
   ['Fixtures', '#fixtures'],
