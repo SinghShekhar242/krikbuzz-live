@@ -81,8 +81,9 @@ const httpServer = createServer(app);
 // Attach Socket.IO.
 const io = new Server(httpServer, {
   cors: {
-    origin: CLIENT_URL,
+    origin: allowedOrigins,
     methods: ["GET", "POST"],
+    credentials: true,
   },
 });
 // Make Socket.IO available to the ball simulator.
