@@ -35,9 +35,15 @@ const CLIENT_URL =
 
 app.use(helmet());
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://krikbuzz-live-orpin-eight.vercel.app",
+];
+
 app.use(
   cors({
-    origin: CLIENT_URL,
+    origin: allowedOrigins,
+    credentials: true,
   })
 );
 
